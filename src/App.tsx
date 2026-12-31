@@ -6,6 +6,7 @@ import { TexoraLogoMark } from './components/TexoraLogoMark';
 import { TypewriterTitle } from './components/TypewriterTitle';
 import { WhiteStageReveal } from './components/WhiteStageReveal';
 import { StartProjectWizard } from './components/StartProjectWizard';
+import { CareersPage } from './components/CareersPage';
 import { logPageVisit, getActivePromotion, WebsitePromotion } from './supabase';
 import { BigRedDiscountModal } from './components/BigRedDiscountModal';
 import { ArrowDown, ArrowUpLeft, ArrowUpRight, Globe2, Menu, X } from 'lucide-react';
@@ -22,6 +23,9 @@ const ContactAndTermsSection = lazy(() =>
 );
 const SEOContentSection = lazy(() =>
   import('./components/SEOContentSection').then((m) => ({ default: m.SEOContentSection }))
+);
+const FounderSection = lazy(() =>
+  import('./components/FounderSection').then((m) => ({ default: m.FounderSection }))
 );
 
 const PILLAR_CATEGORY_MAP: Record<string, LeadSubmissionInput['systemCategory']> = {
@@ -89,7 +93,7 @@ const getTopBarThemeStyles = (theme?: string) => {
 
 export default function App() {
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
-  const [activePage, setActivePage] = useState<'home' | 'start-project'>('home');
+  const [activePage, setActivePage] = useState<'home' | 'start-project' | 'careers'>('home');
   const [activePromo, setActivePromo] = useState<WebsitePromotion | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [isInsideScrollTrack, setIsInsideScrollTrack] = useState<boolean>(true);
@@ -116,7 +120,7 @@ export default function App() {
 
   // Log page view visit to Supabase analytics
   useEffect(() => {
-    logPageVisit(activePage === 'home' ? '/' : '/start-project');
+    logPageVisit(activePage === 'home' ? '/' : activePage === 'careers' ? '/careers' : '/start-project');
   }, [activePage]);
 
   // Fetch active promotional campaign from Supabase
@@ -234,6 +238,18 @@ export default function App() {
         initialCategory={preselectedCategory}
         initialProjectTitle={preselectedProjectTitle}
         activePromo={activePromo}
+        onBackToHome={() => {
+          setActivePage('home');
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }}
+      />
+    );
+  }
+
+  if (activePage === 'careers') {
+    return (
+      <CareersPage
+        lang={lang}
         onBackToHome={() => {
           setActivePage('home');
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -364,6 +380,17 @@ export default function App() {
               {lang === 'ar' ? 'بوت واتساب' : 'WhatsApp AI'}
             </a>
             <a
+              href="#careers"
+              onClick={(e) => {
+                e.preventDefault();
+                setActivePage('careers');
+                window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+              }}
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              {lang === 'ar' ? 'الوظائف' : 'Careers'}
+            </a>
+            <a
               href="#terms"
               onClick={(e) => {
                 e.preventDefault();
@@ -452,6 +479,18 @@ export default function App() {
                 className="py-1 hover:text-white transition-colors"
               >
                 {lang === 'ar' ? 'بوت واتساب' : 'WhatsApp AI'}
+              </a>
+              <a
+                href="#careers"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  setActivePage('careers');
+                  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                }}
+                className="py-1 hover:text-white transition-colors"
+              >
+                {lang === 'ar' ? 'الوظائف' : 'Careers'}
               </a>
               <a
                 href="#terms"
@@ -731,6 +770,13 @@ export default function App() {
           </div>
 
           <div className="cv-auto">
+            <FounderSection
+              lang={lang}
+              onOpenStartProject={() => openStartProjectPage()}
+            />
+          </div>
+
+          <div className="cv-auto">
             <ContactAndTermsSection
               lang={lang}
               onOpenStartProject={() => openStartProjectPage()}
@@ -762,6 +808,9 @@ export default function App() {
             </a>
             <a href="#knowledge-base" className="hover:text-white transition-colors">
               {lang === 'ar' ? 'الأسئلة والخدمات' : 'FAQs & Guide'}
+            </a>
+            <a href="/mohamed-emad/" className="hover:text-white transition-colors">
+              {lang === 'ar' ? 'المؤسس: محمد عماد' : 'Founder: Mohamed Emad'}
             </a>
             <button
               type="button"
