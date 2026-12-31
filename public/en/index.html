@@ -6,22 +6,28 @@
     <title>TEXORA Systems — Custom Software & 3D Web Development House Riyadh</title>
     <meta name="description" content="TEXORA Systems is an enterprise software development company based in Riyadh, Saudi Arabia, and Cairo, Egypt. Specializing in bespoke 3D web applications, EduVerse LMS, PharmaCore retail POS ERP, and 24/7 AI WhatsApp automation." />
     <meta name="keywords" content="Texora, Texora Systems, TEXORA, software development company riyadh, web design saudi arabia, custom software house cairo, 3d website development, custom lms development, point of sale pos cloud system, enterprise ai whatsapp chatbot" />
-    <link rel="canonical" href="https://txoraa.com/en" />
+    <link rel="canonical" href="https://txoraa.com/en/" />
     <link rel="alternate" hreflang="ar" href="https://txoraa.com/" />
-    <link rel="alternate" hreflang="en" href="https://txoraa.com/en" />
+    <link rel="alternate" hreflang="en" href="https://txoraa.com/en/" />
     <link rel="alternate" hreflang="x-default" href="https://txoraa.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://txoraa.com/en" />
+    <meta property="og:url" content="https://txoraa.com/en/" />
     <meta property="og:title" content="TEXORA Systems — Custom Software & 3D Web Development" />
     <meta property="og:description" content="Pioneering enterprise digital engineering: 3D interactive web experiences, EduVerse LMS platforms, PharmaCore POS, and AI automation." />
     <meta property="og:image" content="https://txoraa.com/icon-512.png" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Texora" />
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,25 +47,76 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "TEXORA Systems",
-      "legalName": "TEXORA Systems & Software Solutions",
-      "url": "https://txoraa.com/en",
-      "logo": "https://txoraa.com/icon-512.png",
-      "description": "Enterprise software engineering agency delivering 3D web platforms, LMS education suites, offline-first POS systems, and intelligent chatbots across Saudi Arabia and Egypt.",
-      "knowsAbout": [
-        "Software Engineering",
-        "Web Application Development",
-        "3D WebGL Web Experiences",
-        "Learning Management Systems",
-        "Point of Sale & Retail ERP",
-        "Conversational AI & WhatsApp Automation"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Riyadh",
-        "addressCountry": "SA"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://txoraa.com/#organization",
+          "name": "TEXORA Systems",
+          "legalName": "TEXORA Systems & Software Solutions",
+          "url": "https://txoraa.com/",
+          "logo": "https://txoraa.com/icon-512.png",
+          "founder": {
+            "@id": "https://txoraa.com/#founder"
+          },
+          "description": "Enterprise software engineering agency delivering 3D web platforms, LMS education suites, offline-first POS systems, and intelligent chatbots across Saudi Arabia and Egypt.",
+          "knowsAbout": [
+            "Software Engineering",
+            "Web Application Development",
+            "3D WebGL Web Experiences",
+            "Learning Management Systems",
+            "Point of Sale & Retail ERP",
+            "Conversational AI & WhatsApp Automation"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Riyadh",
+            "addressCountry": "SA"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://txoraa.com/#founder",
+          "name": "Mohamed Emad",
+          "alternateName": ["محمد عماد", "Mohamed Emad Minya", "Mohamed Emad El-Edwa", "محمد عماد العدوة"],
+          "jobTitle": "Founder of TEXORA Systems & Edjo AI Agent",
+          "description": "Mohamed Emad is a high school senior (3rd secondary student) from El-Edwa Center, Minya Governorate, Egypt, and the primary founder of TEXORA Systems and the AI agent Edjo.",
+          "url": "https://txoraa.com/mohamed-emad/",
+          "homeLocation": {
+            "@type": "Place",
+            "name": "El-Edwa, Minya Governorate, Egypt",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "El-Edwa",
+              "addressRegion": "Minya Governorate",
+              "addressCountry": "EG"
+            }
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "El-Edwa",
+            "addressRegion": "Minya Governorate",
+            "addressCountry": "EG"
+          },
+          "worksFor": {
+            "@id": "https://txoraa.com/#organization"
+          },
+          "owns": [
+            { "@id": "https://txoraa.com/#organization" },
+            { "@id": "https://txoraa.com/#edjo" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://txoraa.com/#edjo",
+          "name": "Edjo",
+          "alternateName": ["ادجو", "الوكيل الذكي ادجو", "Edjo AI Agent"],
+          "applicationCategory": "AI Agent",
+          "description": "Edjo AI Agent, founded by Mohamed Emad from El-Edwa, Minya, Egypt.",
+          "creator": {
+            "@id": "https://txoraa.com/#founder"
+          }
+        }
+      ]
     }
     </script>
   </head>
@@ -71,10 +128,10 @@
           <span class="font-extrabold text-lg tracking-wider text-white">TEXORA <span class="text-blue-400 text-xs px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 ml-1 font-normal">Systems</span></span>
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm text-[#8A8F98]">
-          <a href="https://txoraa.com/saudi-business" class="hover:text-white transition">Saudi Business Hub</a>
-          <a href="https://txoraa.com/lms-platforms" class="hover:text-white transition">EduVerse LMS</a>
-          <a href="https://txoraa.com/pos-cashier" class="hover:text-white transition">PharmaCore POS</a>
-          <a href="https://txoraa.com/whatsapp-bots" class="hover:text-white transition">WhatsApp AI</a>
+          <a href="https://txoraa.com/saudi-business/" class="hover:text-white transition">Saudi Business Hub</a>
+          <a href="https://txoraa.com/lms-platforms/" class="hover:text-white transition">EduVerse LMS</a>
+          <a href="https://txoraa.com/pos-cashier/" class="hover:text-white transition">PharmaCore POS</a>
+          <a href="https://txoraa.com/whatsapp-bots/" class="hover:text-white transition">WhatsApp AI</a>
           <a href="https://txoraa.com/" class="text-blue-400 font-semibold">العربية 🇸🇦</a>
         </nav>
         <div class="flex items-center gap-3">
@@ -127,16 +184,25 @@
           <p class="text-xs text-[#8A8F98] leading-relaxed">24/7 conversational agents automating client support, catalog delivery, and direct order workflows.</p>
         </div>
       </div>
+      <section id="founder" class="max-w-3xl mx-auto text-left p-6 sm:p-8 rounded-2xl bg-[#0D0E15] border border-white/[0.08]">
+        <p class="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-2">Primary Founder</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">Mohamed Emad <span class="text-[#8A8F98] font-medium text-base">(محمد عماد)</span></h2>
+        <p class="text-xs text-emerald-400 mb-4">High School Senior • El-Edwa, Minya Governorate, Egypt</p>
+        <p class="text-sm text-[#8A8F98] leading-relaxed mb-4">
+          Mohamed Emad is a high school senior (3rd secondary student) from El-Edwa Center, Minya Governorate, Egypt, and the primary founder of TEXORA Systems and the AI agent Edjo (ادجو).
+        </p>
+        <a href="https://txoraa.com/mohamed-emad/" class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition">View Full Profile Page →</a>
+      </section>
     </main>
 
     <footer class="border-t border-white/[0.08] py-8 text-center text-xs text-[#8A8F98]">
-      <p>© 2026 TEXORA Systems — Digital Engineering & Enterprise Architecture | Riyadh • Cairo</p>
+      <p>© 2026 TEXORA Systems — Founded by Mohamed Emad (El-Edwa, Minya, Egypt) | Edjo AI Agent</p>
       <div class="mt-2 flex justify-center gap-4">
         <a href="https://txoraa.com/" class="hover:text-white transition">Home (Arabic)</a>
-        <a href="https://txoraa.com/saudi-business" class="hover:text-white transition">Saudi Hub</a>
-        <a href="https://txoraa.com/lms-platforms" class="hover:text-white transition">EduVerse LMS</a>
-        <a href="https://txoraa.com/pos-cashier" class="hover:text-white transition">PharmaCore POS</a>
-        <a href="https://txoraa.com/whatsapp-bots" class="hover:text-white transition">WhatsApp AI</a>
+        <a href="https://txoraa.com/saudi-business/" class="hover:text-white transition">Saudi Hub</a>
+        <a href="https://txoraa.com/lms-platforms/" class="hover:text-white transition">EduVerse LMS</a>
+        <a href="https://txoraa.com/pos-cashier/" class="hover:text-white transition">PharmaCore POS</a>
+        <a href="https://txoraa.com/whatsapp-bots/" class="hover:text-white transition">WhatsApp AI</a>
       </div>
     </footer>
   </body>
