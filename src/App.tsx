@@ -93,7 +93,14 @@ const getTopBarThemeStyles = (theme?: string) => {
 
 export default function App() {
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
-  const [activePage, setActivePage] = useState<'home' | 'start-project' | 'careers'>('home');
+  const [activePage, setActivePage] = useState<'home' | 'start-project' | 'careers'>(() => {
+    if (typeof window === 'undefined') return 'home';
+    const path = window.location.pathname.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
+    if (path.startsWith('/careers') || hash === '#careers') return 'careers';
+    if (path.startsWith('/start-project') || hash === '#start-project') return 'start-project';
+    return 'home';
+  });
   const [activePromo, setActivePromo] = useState<WebsitePromotion | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [isInsideScrollTrack, setIsInsideScrollTrack] = useState<boolean>(true);
