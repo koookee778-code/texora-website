@@ -98,11 +98,25 @@ function randomApplicationCode(): string {
   return `EMP-${100000 + (buf[0] % 900000)}`;
 }
 
-function normalizeEgyptianPhone(raw: string): string | null {
-  let d = String(raw || '').replace(/\D/g, '');
-  if (d.startsWith('0020')) d = d.slice(4);
-  if (d.startsWith('20') && d.length === 12) d = d.slice(2);
-  if (/^01[0125]\d{8}$/.test(d)) return '20' + d;
+function normalizeInternationalPhone(raw: string): string | null {
+  const trimmed = String(raw || '').trim();
+  const hasPlus = trimmed.startsWith('+');
+  let d = trimmed.replace(/\D/g, '');
+  if (!d) return null;
+
+  // Egypt local format: starts directly with 01 (11 digits)
+  if (/^01[0125]\d{8}$/.test(d)) return '20' + d.slice(1);
+  // Also tolerate 0020 or +20/20 Egyptian numbers
+  if (d.startsWith('0020')) d = '20' + d.slice(4);
+  if (/^2001[0125]\d{8}$/.test(d)) return '20' + d.slice(3);
+  if (/^201[0125]\d{8}$/.test(d)) return d;
+
+  // International format: starts with 00 or + or country code (total 8 to 15 digits)
+  if (d.startsWith('00')) d = d.slice(2);
+  if ((hasPlus || trimmed.startsWith('00') || !d.startsWith('0')) && d.length >= 8 && d.length <= 15) {
+    return d;
+  }
+
   return null;
 }
 
@@ -193,7 +207,7 @@ export function CareersPage({
     () => fullName.trim().replace(/\s+/g, ' ').split(' ').filter((p) => p.length >= 2).length >= 3,
     [fullName]
   );
-  const phoneValid = useMemo(() => Boolean(normalizeEgyptianPhone(phone)), [phone]);
+  const phoneValid = useMemo(() => Boolean(normalizeInternationalPhone(phone)), [phone]);
   const jobValid = Boolean(job);
   const progressPct = (nameValid ? 34 : 0) + (phoneValid ? 33 : 0) + (jobValid ? 33 : 0);
 
@@ -223,12 +237,12 @@ export function CareersPage({
       );
       return;
     }
-    const normalizedPhone = normalizeEgyptianPhone(phone);
+    const normalizedPhone = normalizeInternationalPhone(phone);
     if (!normalizedPhone) {
       setError(
         ar
-          ? 'من فضلك اكتب رقم واتساب مصري صحيح (11 رقم يبدأ بـ01).'
-          : 'Please enter a valid Egyptian WhatsApp number (11 digits starting with 01).'
+          ? 'من فضلك اكتب رقم واتساب صحيح: مصر يبدأ بـ 01 (11 رقم)، وأي دولة تانية يبدأ برمز الدولة (مثال: 9665xxxxxxxx أو +9715xxxxxxxx).'
+          : 'Please enter a valid WhatsApp number: Egypt starts with 01 (11 digits), other countries start with the country code (e.g. +9665xxxxxxxx).'
       );
       return;
     }
@@ -496,7 +510,7 @@ export function CareersPage({
                         dir="ltr"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="01xxxxxxxxx"
+                        placeholder={ar ? '01xxxxxxxxx أو +9665xxxxxxxx' : '01xxxxxxxxx or +9665xxxxxxxx'}
                         className={`w-full bg-[#090d16]/80 border rounded-2xl px-4 py-3.5 text-sm text-white placeholder:text-slate-500 outline-none transition-all duration-200 text-left font-mono ${
                           phoneValid
                             ? 'border-cyan-400/70 shadow-[0_0_20px_-5px_rgba(6,182,212,0.5)]'
@@ -505,7 +519,9 @@ export function CareersPage({
                         autoComplete="tel"
                       />
                       <p className="mt-1.5 text-[11px] text-slate-400">
-                        {ar ? 'نفس الرقم اللي هتبعت منه التوكن للبوت على واتساب.' : 'Same number you will message the bot from.'}
+                        {ar
+                          ? 'مصر: ابدأ بـ 01 على طول • أي دولة تانية: ابدأ برمز الدولة (مثال: +966 أو +971).'
+                          : 'Egypt: start directly with 01 • Other countries: start with country code (e.g. +966, +971).'}
                       </p>
                     </div>
                   </div>
